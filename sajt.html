@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CT Skener - Revolucionarna dijagnostička tehnologija</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+Pro:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            scroll-behavior: smooth;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+        
+        .section-gradient {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .nav-link {
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: white;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .active-nav::after {
+            width: 100%;
+        }
+        
+        /* CT Scanner Animation */
+        .ct-scanner-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(to bottom, #1e293b, #0f172a);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+        
+        .scanner-ring {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border: 15px solid rgba(37, 99, 235, 0.3);
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotateRing 20s linear infinite;
+        }
+        
+        .scanner-inner-ring {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 10px solid rgba(124, 58, 237, 0.4);
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotateRingReverse 15s linear infinite;
+        }
+        
+        .patient-bed {
+            position: absolute;
+            width: 220px;
+            height: 60px;
+            background: linear-gradient(to right, #475569, #64748b);
+            border-radius: 8px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 5;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .x-ray-beam {
+            position: absolute;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(6, 182, 212, 0.8), transparent);
+            box-shadow: 0 0 20px 5px rgba(6, 182, 212, 0.7);
+            left: 50%;
+            top: -100%;
+            transform: translateX(-50%);
+            z-index: 10;
+            animation: scan 6s ease-in-out infinite;
+        }
+        
+        .scan-line {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, transparent, rgba(6, 182, 212, 0.9), transparent);
+            top: 30%;
+            z-index: 8;
+            animation: scanLine 8s linear infinite;
+        }
+        
+        .data-point {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: #06b6d4;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #06b6d4;
+            z-index: 6;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes rotateRing {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        @keyframes rotateRingReverse {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(-360deg); }
+        }
+        
+        @keyframes scan {
+            0% { top: -100%; }
+            50% { top: 100%; }
+            100% { top: -100%; }
+        }
+        
+        @keyframes scanLine {
+            0% { top: 10%; }
+            50% { top: 90%; }
+            100% { top: 10%; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Timeline */
+        .timeline-container {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: white;
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            box-shadow: 2px -2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            left: -10px;
+            background-color: white;
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--primary);
+            border: 4px solid white;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -10px;
+            right: auto;
+        }
+        
+        /* Quiz */
+        .quiz-option {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+        
+        .quiz-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .quiz-correct {
+            background-color: #d1fae5 !important;
+            border-color: #10b981 !important;
+        }
+        
+        .quiz-incorrect {
+            background-color: #fee2e2 !important;
+            border-color: #ef4444 !important;
+        }
+        
+        /* Image hover effect */
+        .img-hover-zoom {
+            overflow: hidden;
+            border-radius: 8px;
+        }
+        
+        .img-hover-zoom img {
+            transition: transform 0.5s ease;
+        }
+        
+        .img-hover-zoom:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Progress bar */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background-color: #e2e8f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        /* Responsive adjustments */
+        @media screen and (max-width: 768px) {
+            .timeline-container::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-dot {
+                left: 21px;
+                right: auto;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::after,
+            .timeline-item:nth-child(even) .timeline-content::after {
+                left: -10px;
+                right: auto;
+                box-shadow: -2px 2px 5px rgba(0, 0, 0, 0.1);
+            }
+        }
+        
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Pulse animation */
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="relative">
+    <!-- Navigation -->
+    <nav class="hero-gradient text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center pulse">
+                        <i class="fas fa-brain text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">CT Explorer</h1>
+                    </div>
+                </div>
+                
+                <div class="hidden lg:flex space-x-8">
+                    <a href="#pocetna" class="nav-link active-nav">Početna</a>
+                    <a href="#fizika" class="nav-link">Fizika CT-a</a>
+                    <a href="#istorija" class="nav-link">Istorija</a>
+                    <a href="#tehnologija" class="nav-link">Tehnologija</a>
+                    <a href="#primenа" class="nav-link">Primena</a>
+                    <a href="#bezbednost" class="nav-link">Bezbednost</a>
+                    <a href="#buducnost" class="nav-link">Budućnost</a>
+                    <a href="#kviz" class="nav-link">Kviz</a>
+                    <a href="#resursi" class="nav-link">Resursi</a>
+                </div>
+                
+                <button id="mobileMenuBtn" class="lg:hidden">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <div id="mobileMenu" class="hidden lg:hidden mt-4 pt-4 border-t border-white/20 space-y-4">
+                <a href="#pocetna" class="block py-2 hover:text-blue-200 transition">Početna</a>
+                <a href="#fizika" class="block py-2 hover:text-blue-200 transition">Fizika CT-a</a>
+                <a href="#istorija" class="block py-2 hover:text-blue-200 transition">Istorija</a>
+                <a href="#tehnologija" class="block py-2 hover:text-blue-200 transition">Tehnologija</a>
+                <a href="#primenа" class="block py-2 hover:text-blue-200 transition">Primena</a>
+                <a href="#bezbednost" class="block py-2 hover:text-blue-200 transition">Bezbednost</a>
+                <a href="#buducnost" class="block py-2 hover:text-blue-200 transition">Budućnost</a>
+                <a href="#kviz" class="block py-2 hover:text-blue-200 transition">Kviz</a>
+                <a href="#resursi" class="block py-2 hover:text-blue-200 transition">Resursi</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="pocetna" class="hero-gradient text-white py-16 md:py-24">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col lg:flex-row items-center">
+                    <div class="lg:w-1/2 mb-12 lg:mb-0 animate__animated animate__fadeInLeft">
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">CT Skener: <span class="text-cyan-300">Vidljiva Revolucija</span> u Medicini</h1>
+                        <p class="text-xl mb-8 text-white/90">Kompjuterizovana tomografija je transformisala medicinsku dijagnostiku, omogućavajući lekarima da "vide" unutrašnjost ljudskog tela bez jednog reza. Otkrijte fascinantnu fiziku, istoriju i tehnologiju iza ovog izuzetnog pronalaska.</p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#fizika" class="bg-white text-blue-700 px-6 py-3 rounded-lg font-bold hover:bg-blue-50 transition shadow-lg">Istraži Fiziku</a>
+                            <a href="#kviz" class="bg-transparent border-2 border-white text-white px-6 py-3 rounded-lg font-bold hover:bg-white/10 transition">Testiraj Znanje</a>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/2">
+                        <!-- CT Scanner Animation -->
+                        <div class="ct-scanner-container">
+                            <div class="scanner-ring"></div>
+                            <div class="scanner-inner-ring"></div>
+                            <div class="patient-bed"></div>
+                            <div class="x-ray-beam"></div>
+                            <div class="scan-line"></div>
+                            
+                            <!-- Data points -->
+                            <div class="data-point" style="top: 20%; left: 30%;"></div>
+                            <div class="data-point" style="top: 40%; left: 60%; animation-delay: 0.5s;"></div>
+                            <div class="data-point" style="top: 70%; left: 40%; animation-delay: 1s;"></div>
+                            <div class="data-point" style="top: 30%; left: 70%; animation-delay: 1.5s;"></div>
+                            <div class="data-point" style="top: 80%; left: 30%; animation-delay: 2s;"></div>
+                            
+                            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 text-center">
+                                <div class="flex items-center justify-center space-x-3">
+                                    <div class="w-3 h-3 bg-cyan-400 rounded-full animate-pulse"></div>
+                                    <p class="text-white font-bold">Simulacija rada CT skenera</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center">
+                        <div class="text-3xl font-bold mb-2">1971</div>
+                        <p class="text-white/80">Godina prvog komercijalnog CT-a</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center">
+                        <div class="text-3xl font-bold mb-2">80+ miliona</div>
+                        <p class="text-white/80">CT pregleda godišnje u svetu</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center">
+                        <div class="text-3xl font-bold mb-2">Nobelova</div>
+                        <p class="text-white/80">Nagrada za izum 1979.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 text-center">
+                        <div class="text-3xl font-bold mb-2">0.5 mm</div>
+                        <p class="text-white/80">Najtanji presek koji može da se dobije</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Physics Section -->
+        <section id="fizika" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="text-4xl font-bold text-slate-800 mb-4">Fizički Principi Rada</h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">Kako X-zraci omogućavaju da vidimo unutrašnjost ljudskog tela bez invazivnih procedura?</p>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div class="fade-in">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-6">Interakcija X-zraka sa materijom</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="card-hover bg-slate-50 p-6 rounded-xl border border-slate-200">
+                                <div class="flex items-start mb-4">
+                                    <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                                        <i class="fas fa-atom text-blue-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-bold text-slate-800 mb-2">Fotoelektrični efekat</h4>
+                                        <p class="text-slate-700">X-foton potpuno prenosi svoju energiju elektronu u unutrašnjoj ljusci atoma, izbacujući elektron iz atoma. Ovo je dominantan efekat za X-zrake niže energije i guste materijale kao što je kost.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-hover bg-slate-50 p-6 rounded-xl border border-slate-200">
+                                <div class="flex items-start mb-4">
+                                    <div class="bg-purple-100 p-3 rounded-lg mr-4">
+                                        <i class="fas fa-project-diagram text-purple-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-bold text-slate-800 mb-2">Comptonovo rasipanje</h4>
+                                        <p class="text-slate-700">X-foton delimično prenosi energiju elektronu i menja pravac kretanja. Ovaj efekat je dominantan za X-zrake srednje energije i meka tkiva. Rezultat je smanjenje energije fotona i promena njegovog pravca.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card-hover bg-slate-50 p-6 rounded-xl border border-slate-200">
+                                <div class="flex items-start mb-4">
+                                    <div class="bg-cyan-100 p-3 rounded-lg mr-4">
+                                        <i class="fas fa-wave-square text-cyan-600 text-xl"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-xl font-bold text-slate-800 mb-2">Koeficijent slabljenja</h4>
+                                        <p class="text-slate-700">Svako tkivo ima jedinstven koeficijent slabljenja X-zraka, koji zavisi od atomskog broja, gustine i energije X-zraka. CT skener meri ovo slabljenje iz hiljada uglova i koristi podatke za rekonstrukciju slike.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="fade-in">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-6">Matematička rekonstrukcija slike</h3>
+                        
+                        <div class="mb-8">
+                            <div class="bg-gradient-to-r from-blue-100 to-cyan-100 p-6 rounded-xl mb-6">
+                                <h4 class="text-lg font-bold text-slate-800 mb-3"><i class="fas fa-calculator text-blue-600 mr-2"></i> Algoritmi rekonstrukcije</h4>
+                                <p class="text-slate-700">CT skener koristi sofisticirane algoritme za pretvaranje merenja slabljenja X-zraka u detaljne 2D i 3D slike. Savremeni CT koristi iterativne metode koje daju bolje rezultate sa manjom dozom zračenja.</p>
+                            </div>
+                            
+                            <p class="text-slate-700 mb-4">Proces se sastoji iz tri glavna koraka:</p>
+                            
+                            <ol class="space-y-3 mb-6">
+                                <li class="flex items-start">
+                                    <div class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-1 flex-shrink-0">1</div>
+                                    <span class="text-slate-700"><strong>Akvizicija projekcija:</strong> X-zračna cev rotira oko pacijenta, snimajući hiljade projekcija iz različitih uglova.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-1 flex-shrink-0">2</div>
+                                    <span class="text-slate-700"><strong>Rekonstrukcija slike:</strong> Kompjuter koristi matematičke algoritme (najčešće filtriranu back-projekciju) da pretvori projekcije u aksijalne preseke.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center mr-3 mt-1 flex-shrink-0">3</div>
+                                    <span class="text-slate-700"><strong>Vizualizacija:</strong> Slike se prikazuju u Hounsfield jedinicama (HU), gde voda ima 0 HU, vazduh -1000 HU, a kost +1000 HU.</span>
+                                </li>
+                            </ol>
+                        </div>
+                        
+                        <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-6 rounded-xl border border-blue-200">
+                            <h4 class="text-lg font-bold text-slate-800 mb-3"><i class="fas fa-lightbulb text-yellow-500 mr-2"></i> Zanimljivost</h4>
+                            <p class="text-slate-700">Prvi CT skener je za rekonstrukciju jedne slike trebao nekoliko sati računanja na mainframe računaru. Danas, moderni CT skeneri rade isti posao za manje od sekunde!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Comparison Table -->
+                <div class="mt-16 fade-in">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6 text-center">Poređenje dijagnostičkih modaliteta</h3>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white rounded-xl overflow-hidden shadow-md">
+                            <thead class="bg-blue-600 text-white">
+                                <tr>
+                                    <th class="py-4 px-6 text-left">Modalitet</th>
+                                    <th class="py-4 px-6 text-left">Princip rada</th>
+                                    <th class="py-4 px-6 text-left">Prednosti</th>
+                                    <th class="py-4 px-6 text-left">Ograničenja</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-slate-200 hover:bg-slate-50">
+                                    <td class="py-4 px-6 font-bold">CT (kompjuterizovana tomografija)</td>
+                                    <td class="py-4 px-6">X-zraci, rotacija detektora</td>
+                                    <td class="py-4 px-6">Brzo, odlična anatomska detaljnost, dobro za kost i krvarenje</td>
+                                    <td class="py-4 px-6">Jonizujuće zračenje, ograničena kontrastna rezolucija mekih tkiva</td>
+                                </tr>
+                                <tr class="border-b border-slate-200 hover:bg-slate-50">
+                                    <td class="py-4 px-6 font-bold">MRI (magnetna rezonanca)</td>
+                                    <td class="py-4 px-6">Magnetno polje, radio talasi</td>
+                                    <td class="py-4 px-6">Bez jonizujućeg zračenja, odlična za meka tkiva i mozak</td>
+                                    <td class="py-4 px-6">Skup, dugo traje, ne može za pacijente sa metalnim implantatima</td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="py-4 px-6 font-bold">Ultrazvuk</td>
+                                    <td class="py-4 px-6">Visokofrekventni zvučni talasi</td>
+                                    <td class="py-4 px-6">Bezbedno, jeftino, u realnom vremenu, dobro za fetus i meka tkiva</td>
+                                    <td class="py-4 px-6">Ograničeno prodiranje, zavisi od iskustva operatora, loše za kosti</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="istorija" class="py-16 section-gradient">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="text-4xl font-bold text-slate-800 mb-4">Istorija<span class="text-purple-600"> CT Tehnologije</span></h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">Od revolucionarnog otkrića do savremene medicinske neophodnosti</p>
+                </div>
+                
+                <!-- Timeline -->
+                <div class="timeline-container fade-in">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">1895: Otkriće X-zraka</h3>
+                            <p class="text-slate-700">Nemački fizičar Wilhelm Conrad Röntgen otkrio je X-zrake slučajno dok je eksperimentisao sa katodnim cevima. Za ovo otkriće dobio je prvu Nobelovu nagradu za fiziku 1901. godine.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">1917: Radonova transformacija</h3>
+                            <p class="text-slate-700">Austrijski matematičar Johann Radon razvio je matematičku osnovu za tomografiju, pokazavši kako se funkcija može rekonstruisati iz njenih integrala duž pravih linija.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">1967: Hounsfieldov pronalazak</h3>
+                            <p class="text-slate-700">Godfrey Hounsfield, inženjer u EMI Laboratories, razvio je prvi eksperimentalni CT skener. Prva skenirana glava pripadala je ženi koja je imala tumor na mozgu.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">1971: Prvi klinički CT</h3>
+                            <p class="text-slate-700">Instaliran je prvi komercijalni CT skener u Atkinson Morley Hospital u Londonu. Za skeniranje jedne slike trebalo je nekoliko dana, a rekonstrukcija je trajala 2.5 sata po sloju.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">1979: Nobelova nagrada</h3>
+                            <p class="text-slate-700">Godfrey Hounsfield i Allan Cormack dobili su Nobelovu nagradu za fiziologiju ili medicinu za razvoj kompjuterizovane tomografije.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">1990-e: Spiralni CT</h3>
+                            <p class="text-slate-700">Razvoj spiralnog (helikalnog) CT-a omogućio je kontinuirani skeniranje dok se pacijent kreće kroz skener, značajno smanjujući vreme snimanja i poboljšavajući kvalitet slike.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">2000-e: Višeslojni CT</h3>
+                            <p class="text-slate-700">CT skeneri sa više redova detektora omogućili su snimanje više slojeva istovremeno, dodatno smanjujući vreme skeniranja i poboljšavajući prostornu rezoluciju.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Danas: Dual-energy CT</h3>
+                            <p class="text-slate-700">Savremeni CT skeneri koriste dve različite energije X-zraka istovremeno, omogućavajući bolju karakterizaciju tkiva, uklanjanje artefakata i smanjenje doze zračenja.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Key Figures -->
+                <div class="mt-16 grid md:grid-cols-2 gap-8">
+                    <div class="fade-in card-hover bg-white p-6 rounded-xl shadow-md">
+                        <div class="flex items-center mb-6">
+                            <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-user-md text-blue-600 text-3xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-800">Godfrey Hounsfield</h3>
+                                <p class="text-slate-600">1919-2004 • Engleski inženjer</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-700 mb-4">Inženjer u EMI koji je izumeo prvi komercijalni CT skener. Radio je na projektu u vikendici i koristio delove iz starih radio aparata. Za svoj rad dobio je vitešku titulu i Nobelovu nagradu.</p>
+                        <div class="flex items-center text-sm text-slate-600">
+                            <i class="fas fa-quote-left text-blue-400 mr-2"></i>
+                            <p>"Nisam bio posebno dobar u školi... Jednostavno sam volio da se igram sa uređajima."</p>
+                        </div>
+                    </div>
+                    
+                    <div class="fade-in card-hover bg-white p-6 rounded-xl shadow-md">
+                        <div class="flex items-center mb-6">
+                            <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-user-graduate text-purple-600 text-3xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-slate-800">Allan Cormack</h3>
+                                <p class="text-slate-600">1924-1998 • Južnoafrički fizičar</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-700 mb-4">Fizičar koji je nezavisno od Hounsfielda razvio matematičku teoriju rekonstrukciju slike iz projekcija. Radio je na problemu raspodele radioaktivnosti u tkivu, što je postala teorijska osnova za CT.</p>
+                        <div class="flex items-center text-sm text-slate-600">
+                            <i class="fas fa-quote-left text-purple-400 mr-2"></i>
+                            <p>"Svestan sam da je moj rad bio teorijski, dok je Hounsfieldova zasluga što je to pretvorio u praktičan uređaj."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technology Section -->
+        <section id="tehnologija" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="text-4xl font-bold text-slate-800 mb-4">Savremena<span class="text-blue-600"> CT Tehnologija</span></h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">Kako funkcionišu najnoviji CT skeneri i šta ih čini toliko preciznim?</p>
+                </div>
+                
+                <div class="grid lg:grid-cols-3 gap-8 mb-12">
+                    <div class="fade-in card-hover bg-gradient-to-br from-blue-50 to-white p-6 rounded-xl border border-blue-100">
+                        <div class="bg-blue-600 text-white w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-cogs text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Komponente CT skenera</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-blue-500 text-xs mt-2 mr-3"></i>
+                                <span class="text-slate-700"><strong>X-zračna cev:</strong> Proizvodi X-zrake koje prolaze kroz telo pacijenta</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-blue-500 text-xs mt-2 mr-3"></i>
+                                <span class="text-slate-700"><strong>Detektori:</strong> Preko hiljadu detektora mere intenzitet X-zraka nakon prolaska kroz tkivo</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-blue-500 text-xs mt-2 mr-3"></i>
+                                <span class="text-slate-700"><strong>Obruč:</strong> Okvir koji rotira X-zračnu cev i detektore oko pacijenta</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-blue-500 text-xs mt-2 mr-3"></i>
+                                <span class="text-slate-700"><strong>Sto za pacijenta:</strong> Pokretni sto koji pomera pacijenta kroz otvor gantry-ja</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-circle text-blue-500 text-xs mt-2 mr-3"></i>
+                                <span class="text-slate-700"><strong>Računarski sistem:</strong> Snima podatke sa detektora i rekonstruiše slike</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="fade-in card-hover bg-gradient-to-br from-purple-50 to-white p-6 rounded-xl border border-purple-100">
+                        <div class="bg-purple-600 text-white w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-tachometer-alt text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Tehnološki napredak</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-2">Spiralni (helikalni) CT</h4>
+                                <p class="text-slate-700">X-zračna cev se kontinuirano rotira dok se pacijent kreće kroz skener, stvarajući spiralnu putanju skeniranja.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-2">Višeslojni (multidetektorski) CT</h4>
+                                <p class="text-slate-700">Koristi više redova detektora (64, 128, 256 ili više) za istovremeno snimanje više slojeva.</p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 mb-2">Dual-energy CT</h4>
+                                <p class="text-slate-700">Koristi dve različite energije X-zraka za bolju karakterizaciju tkiva i smanjenje artefakata.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="fade-in card-hover bg-gradient-to-br from-cyan-50 to-white p-6 rounded-xl border border-cyan-100">
+                        <div class="bg-cyan-600 text-white w-14 h-14 rounded-xl flex items-center justify-center mb-6">
+                            <i class="fas fa-chart-line text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-slate-800 mb-4">Performanse savremenih CT skenera</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-slate-700">Brzina skeniranja</span>
+                                    <span class="font-bold text-blue-600">0.27 sec/rotacija</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 95%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-slate-700">Prostorna rezolucija</span>
+                                    <span class="font-bold text-blue-600">0.3 mm</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 90%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-slate-700">Smanjenje doze zračenja</span>
+                                    <span class="font-bold text-blue-600">do 80%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 80%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span class="text-slate-700">Broj slojeva po rotaciji</span>
+                                    <span class="font-bold text-blue-600">320+</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Enhanced Technology Overview -->
+                <div class="fade-in">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6">Tehnološke inovacije u CT-u</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="card-hover bg-gradient-to-br from-blue-50 to-cyan-50 p-6 rounded-xl border border-blue-200">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-blue-600 text-white w-12 h-12 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-slate-800">X-zračne cevi</h4>
+                                </div>
+                            </div>
+                            <p class="text-slate-700">Savremene rotirajuće anode sa hlađenjem omogućavaju veće snage i duže trajanje skeniranja. Metalne cevi su postale standard, omogućavajući bolju kvalitetu slike.</p>
+                        </div>
+                        
+                        <div class="card-hover bg-gradient-to-br from-purple-50 to-pink-50 p-6 rounded-xl border border-purple-200">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-purple-600 text-white w-12 h-12 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-microchip"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-slate-800">Detektori</h4>
+                                </div>
+                            </div>
+                            <p class="text-slate-700">Savremeni detektori koriste scintilacione materijale kao što je gadolinijum oksisulfid koji konvertuju X-zrake u svetlost, a zatim u električne signale sa visokom efikasnošću.</p>
+                        </div>
+                        
+                        <div class="card-hover bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl border border-green-200">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-green-600 text-white w-12 h-12 rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div>
+                                    <h4 class="text-lg font-bold text-slate-800">AI integracija</h4>
+                                </div>
+                            </div>
+                            <p class="text-slate-700">Veštačka inteligencija se koristi za redukciju šuma, poboljšanje kvaliteta slike sa nižom dozom, i automatsku detekciju anomalija na CT snimcima.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Applications Section -->
+        <section id="primenа" class="py-16 section-gradient">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="text-4xl font-bold text-slate-800 mb-4">Medicinska<span class="text-green-600"> Primena</span></h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">Kako CT skeneri spašavaju živote i transformišu medicinsku dijagnostiku</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                    <div class="fade-in card-hover bg-white p-6 rounded-xl shadow-md text-center">
+                        <div class="bg-red-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-ambulance text-red-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-3">Hitna medicina</h3>
+                        <p class="text-slate-700 text-sm">Brza dijagnostika traumatskih povreda, unutrašnjeg krvarenja, moždanog udara i drugih hitnih stanja.</p>
+                    </div>
+                    
+                    <div class="fade-in card-hover bg-white p-6 rounded-xl shadow-md text-center">
+                        <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-brain text-blue-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-3">Neurologija</h3>
+                        <p class="text-slate-700 text-sm">Detekcija tumora mozga, aneurizmi, moždanog udara, hematoma i drugih neuroloških poremećaja.</p>
+                    </div>
+                    
+                    <div class="fade-in card-hover bg-white p-6 rounded-xl shadow-md text-center">
+                        <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-lungs text-purple-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-3">Pulmologija</h3>
+                        <p class="text-slate-700 text-sm">Dijagnostika karcinoma pluća, upala pluća, emfizema, tuberkuloze i drugih respiratornih bolesti.</p>
+                    </div>
+                    
+                    <div class="fade-in card-hover bg-white p-6 rounded-xl shadow-md text-center">
+                        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-heartbeat text-green-600 text-2xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-3">Kardiologija</h3>
+                        <p class="text-slate-700 text-sm">Koronarna angiografija, evaluacija kalcifikacija, dijagnostika bolesti srca i velikih krvnih sudova.</p>
+                    </div>
+                </div>
+                
+                <div class="fade-in bg-white rounded-xl shadow-lg overflow-hidden mb-12">
+                    <div class="md:flex">
+                        <div class="md:w-1/2 p-8">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-4">CT u borbi protiv raka</h3>
+                            <p class="text-slate-700 mb-4">CT skeneri igraju ključnu ulogu u svim fazama onkološkog lečenja:</p>
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-start">
+                                    <i class="fas fa-search text-blue-500 mt-1 mr-3"></i>
+                                    <span class="text-slate-700"><strong>Rano otkrivanje:</strong> CT može detektovati tumore u ranim fazama kada su najizlečiviji.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-ruler-combined text-blue-500 mt-1 mr-3"></i>
+                                    <span class="text-slate-700"><strong>Stadiranje:</strong> Precizno određivanje veličine tumora i prisustva metastaza.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-bullseye text-blue-500 mt-1 mr-3"></i>
+                                    <span class="text-slate-700"><strong>Planiranje lečenja:</strong> 3D slike omogućavaju precizno usmeravanje radioterapije.</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-chart-line text-blue-500 mt-1 mr-3"></i>
+                                    <span class="text-slate-700"><strong>Praćenje odgovora:</strong> Evaluacija efikasnosti terapije tokom vremena.</span>
+                                </li>
+                            </ul>
+                            <p class="text-slate-700">CT vodjena biopsija omogućava sigurno uzimanje uzoraka tkiva za patološku analizu, što je ključno za tačnu dijagnozu.</p>
+                        </div>
+                        <div class="md:w-1/2">
+                            <div class="bg-gradient-to-br from-blue-100 to-cyan-100 h-full flex items-center justify-center p-8">
+                                <div class="text-center">
+                                    <div class="w-24 h-24 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                                        <i class="fas fa-crosshairs text-white text-3xl"></i>
+                                    </div>
+                                    <h4 class="text-xl font-bold text-slate-800 mb-3">CT-vodjene procedure</h4>
+                                    <p class="text-slate-700">CT se koristi za precizno vođenje biopsija, drenaža apscesa i drugih minimalno invazivnih procedura, smanjujući rizike i poboljšavajući tačnost.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Case Studies -->
+                <div class="fade-in">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-6">Studije slučaja: Kako je CT promenio ishode</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="card-hover bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-amber-100 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-skull text-amber-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">Trauma glave</h4>
+                                    <p class="text-slate-600 text-sm">Pre CT-a: 40% smrtnost</p>
+                                </div>
+                            </div>
+                            <p class="text-slate-700">Nakon uvođenja CT-a u hitnim slučajevima, smrtnost od traume glave pala je na 20%. Brza dijagnostika hematoma omogućava pravovremenu neurohiruršku intervenciju.</p>
+                        </div>
+                        
+                        <div class="card-hover bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-red-100 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-lungs text-red-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">Karcinom pluća</h4>
+                                    <p class="text-slate-600 text-sm">Rano otkrivanje</p>
+                                </div>
+                            </div>
+                            <p class="text-slate-700">Niskodozni CT za pušače sa visokim rizikom smanjuje smrtnost od karcinoma pluća za 20%. CT detektuje tumore mnogo ranije nego konvencionalni rendgen.</p>
+                        </div>
+                        
+                        <div class="card-hover bg-white p-6 rounded-xl shadow-md">
+                            <div class="flex items-center mb-4">
+                                <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                                    <i class="fas fa-heart text-blue-600"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800">Koronarna bolest</h4>
+                                    <p class="text-slate-600 text-sm">Neinvazivna dijagnostika</p>
+                                </div>
+                            </div>
+                            <p class="text-slate-700">CT koronarna angiografija omogućava neinvazivnu evaluaciju koronarnih arterija, smanjujući potrebu za kateterizacijom srca za 30% kod pacijenata sa niskim rizikom.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Safety Section -->
+        <section id="bezbednost" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="text-4xl font-bold text-slate-800 mb-4">Bezbednost<span class="text-amber-600"> i Rizici</span></h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">Razumevanje rizika od zračenja i kako se oni minimiziraju</p>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div class="fade-in">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-6">Doza zračenja u CT pregledu</h3>
+                        
+                        <div class="bg-gradient-to-r from-amber-50 to-white p-6 rounded-xl border border-amber-200 mb-8">
+                            <h4 class="text-lg font-bold text-slate-800 mb-4"><i class="fas fa-radiation-alt text-amber-500 mr-2"></i> Upoređivanje doza zračenja</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-slate-700">Prirodna pozadinska radijacija (godišnje)</span>
+                                        <span class="font-bold">2.4 mSv</span>
+                                    </div>
+                                    <div class="progress-bar bg-amber-100">
+                                        <div class="progress-fill bg-amber-500" style="width: 10%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-slate-700">Rendgen grudnog koša</span>
+                                        <span class="font-bold">0.1 mSv</span>
+                                    </div>
+                                    <div class="progress-bar bg-amber-100">
+                                        <div class="progress-fill bg-amber-500" style="width: 4%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-slate-700">CT glave</span>
+                                        <span class="font-bold">2 mSv</span>
+                                    </div>
+                                    <div class="progress-bar bg-amber-100">
+                                        <div class="progress-fill bg-amber-500" style="width: 20%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-slate-700">CT grudnog koša</span>
+                                        <span class="font-bold">7 mSv</span>
+                                    </div>
+                                    <div class="progress-bar bg-amber-100">
+                                        <div class="progress-fill bg-amber-500" style="width: 70%"></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between mb-1">
+                                        <span class="text-slate-700">CT celog tela</span>
+                                        <span class="font-bold">10 mSv</span>
+                                    </div>
+                                    <div class="progress-bar bg-amber-100">
+                                        <div class="progress-fill bg-amber-500" style="width: 100%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-slate-700 mb-4">Efektivna doza zračenja meri se u milisievertima (mSv). Za poređenje, prosečna godišnja prirodna pozadinska radijacija iznosi oko 2.4 mSv. CT pregledi uglavnom imaju doze između 2 i 10 mSv, u zavisnosti od vrste pregleda.</p>
+                        <p class="text-slate-700">Rizik od razvoja karcinoma nakon CT pregleda je mali, ali postoji. Procenjuje se da dodatni rizik iznosi oko 0.05% za dozu od 10 mSv. Međutim, ovaj rizik mora se uvek uporediti sa koristima od tačne dijagnoze.</p>
+                    </div>
+                    
+                    <div class="fade-in">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-6">Smanjenje izloženosti zračenju</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="card-hover bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                <h4 class="text-lg font-bold text-slate-800 mb-2"><i class="fas fa-bullseye text-blue-500 mr-2"></i> ALARA princip</h4>
+                                <p class="text-slate-700">As Low As Reasonably Achievable - doza zračenja treba da bude što je moguće niža uz održavanje neophodnog dijagnostičkog kvaliteta. Savremeni CT skeneri automatski prilagođavaju dozu zračenja na osnovu veličine pacijenta i gustine tkiva.</p>
+                            </div>
+                            
+                            <div class="card-hover bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                <h4 class="text-lg font-bold text-slate-800 mb-2"><i class="fas fa-filter text-green-500 mr-2"></i> Tehnike smanjenja doze</h4>
+                                <ul class="space-y-2 text-slate-700">
+                                    <li><strong>Automatizovana modulacija snopa:</strong> Prilagođava intenzitet X-zraka u realnom vremenu</li>
+                                    <li><strong>Iterativna rekonstrukcija:</strong> Napredni algoritmi koji omogućavaju kvalitetne slike sa nižom dozom</li>
+                                    <li><strong>Specifična zaštita za organe:</strong> Smanjenje doze za osetljive organe kao što su oči i štitna žlezda</li>
+                                    <li><strong>Niskodozni protokoli:</strong> Optimizovani protokoli za specifične indikacije</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="card-hover bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                <h4 class="text-lg font-bold text-slate-800 mb-2"><i class="fas fa-user-shield text-purple-500 mr-2"></i> Zaštita pacijenata</h4>
+                                <p class="text-slate-700">Lekari prate stroge smernice kada propisuju CT preglede. Svaki pregled mora biti klinički opravdan, a doza zračenja mora biti prilagođena pacijentu (niža za decu, prilagođena za trudnice). Informisani pristanak je neophodan za sve CT preglede.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Safety Checklist -->
+                <div class="mt-12 fade-in">
+                    <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-8 rounded-xl border border-blue-200">
+                        <h3 class="text-2xl font-bold text-slate-800 mb-6 text-center">CT bezbednosni protokol: 5 ključnih pitanja</h3>
+                        <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-6">
+                            <div class="text-center">
+                                <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span class="font-bold text-blue-700">1</span>
+                                </div>
+                                <p class="font-medium text-slate-800">Da li je CT neophodan?</p>
+                                <p class="text-sm text-slate-600 mt-2">Da li se dijagnoza može postaviti bez CT-a?</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span class="font-bold text-blue-700">2</span>
+                                </div>
+                                <p class="font-medium text-slate-800">Da li je pacijent trudan?</p>
+                                <p class="text-sm text-slate-600 mt-2">Trudnoća je apsolutna kontraindikacija za CT osim u hitnim slučajevima</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span class="font-bold text-blue-700">3</span>
+                                </div>
+                                <p class="font-medium text-slate-800">Da li je prethodno urađen CT?</p>
+                                <p class="text-sm text-slate-600 mt-2">Izbegavati ponavljanje pregleda u kratkom vremenskom periodu</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span class="font-bold text-blue-700">4</span>
+                                </div>
+                                <p class="font-medium text-slate-800">Da li je doza optimizovana?</p>
+                                <p class="text-sm text-slate-600 mt-2">Koristiti najnižu moguću dozu za postizanje dijagnostičkog cilja</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-blue-100 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span class="font-bold text-blue-700">5</span>
+                                </div>
+                                <p class="font-medium text-slate-800">Da li su osetljivi organi zaštićeni?</p>
+                                <p class="text-sm text-slate-600 mt-2">Koristiti olovne zaštitne prekrivače za štitnu žlezdu i reproduktivne organe</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Section -->
+        <section id="buducnost" class="py-16 section-gradient">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="text-4xl font-bold text-slate-800 mb-4">Budućnost<span class="text-purple-600"> CT Tehnologije</span></h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">Kuda tehnologija CT skenera ide u narednim godinama?</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="fade-in card-hover bg-white p-6 rounded-xl shadow-md">
+                        <div class="flex items-center mb-6">
+                            <div class="bg-gradient-to-r from-purple-500 to-pink-500 text-white w-14 h-14 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-robot text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">Veštačka inteligencija u CT</h3>
+                                <p class="text-slate-600">Revolucionarne promene u dijagnostici</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-700 mb-4">AI transformiše CT tehnologiju na više nivoa:</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span class="text-slate-700"><strong>AI-rekonstrukcija:</strong> Generativni AI modeli mogu rekonstruisati kvalitetne slike iz podataka sa ultra-niskom dozom zračenja</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span class="text-slate-700"><strong>Automatska detekcija:</strong> AI algoritmi mogu automatski detektovati anomalije (tumore, frakture) sa tačnošću koja nadmašuje ljudsku</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check-circle text-green-500 mt-1 mr-3"></i>
+                                <span class="text-slate-700"><strong>Prediktivna analitika:</strong> AI može predvideti rizik od bolesti na osnovu CT nalaza pre nego što se simptomi pojave</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="fade-in card-hover bg-white p-6 rounded-xl shadow-md">
+                        <div class="flex items-center mb-6">
+                            <div class="bg-gradient-to-r from-cyan-500 to-blue-500 text-white w-14 h-14 rounded-xl flex items-center justify-center mr-4">
+                                <i class="fas fa-atom text-2xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold text-slate-800">Foton-counting CT</h3>
+                                <p class="text-slate-600">Kvantni skok u CT tehnologiji</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-700 mb-4">Foton-counting CT predstavlja najveći tehnološki napredak u CT-u od uvođenja višeslojnih skenera:</p>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-bullseye text-blue-500 mt-1 mr-3"></i>
+                                <span class="text-slate-700"><strong>Bolja rezolucija:</strong> Direktno merenje pojedinačnih fotona omogućava prostornu rezoluciju od 0.2 mm</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-bullseye text-blue-500 mt-1 mr-3"></i>
+                                <span class="text-slate-700"><strong>Smanjenje doze:</strong> Do 50% manja doza zračenja uz bolji kvalitet slike</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-bullseye text-blue-500 mt-1 mr-3"></i>
+                                <span class="text-slate-700"><strong>Spektralno snimanje:</strong> Istovremeno snimanje na više energetskih nivoa bez dodatne doze</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="fade-in bg-gradient-to-r from-blue-600 to-purple-600 text-white p-8 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-bold mb-6">CT 2030: Vizija budućnosti</h3>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-xl font-bold mb-4">Personalizovana medicina</h4>
+                            <p class="mb-4">CT skeneri će postati ključni alat u personalizovanoj medicini, omogućavajući:</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-user-circle mt-1 mr-3"></i>
+                                    <span>Individualno prilagođene doze zračenja na osnovu genetskog profila</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-dna mt-1 mr-3"></i>
+                                    <span>Kombinacija CT sa genomskim podacima za precizniju dijagnostiku</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-pills mt-1 mr-3"></i>
+                                    <span>Praćenje odgovora na terapiju na molekularnom nivou</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-4">Integracija sa drugim tehnologijama</h4>
+                            <p class="mb-4">CT će se integrisati sa drugim modalitetima i tehnologijama:</p>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-plus-circle mt-1 mr-3"></i>
+                                    <span>CT-PET-MRI hibridni sistemi za sveobuhvatnu dijagnostiku</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-vr-cardboard mt-1 mr-3"></i>
+                                    <span>Virtualna i proširena stvarnost za 3D vizualizaciju i planiranje operacija</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-mobile-alt mt-1 mr-3"></i>
+                                    <span>Mobilni CT skeneri za terensku medicinu i hitne intervencije</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="kviz" class="py-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="text-4xl font-bold text-slate-800 mb-4">Testirajte svoje<span class="text-blue-600"> znanje</span></h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">Proverite koliko ste naučili o CT skenerima sa našim interaktivnim kvizom</p>
+                </div>
+                
+                <div class="max-w-4xl mx-auto">
+                    <div id="quizContainer" class="fade-in">
+                        <div id="quizStart" class="bg-gradient-to-r from-blue-50 to-cyan-50 p-8 rounded-xl shadow-lg text-center">
+                            <div class="w-24 h-24 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                                <i class="fas fa-brain text-white text-4xl"></i>
+                            </div>
+                            <h3 class="text-3xl font-bold text-slate-800 mb-4">Kviz o CT skenerima</h3>
+                            <p class="text-lg text-slate-700 mb-8">Ovaj kviz sadrži 10 pitanja koja pokrivaju fiziku, istoriju, tehnologiju i primenu CT skenera. Pokušajte da odgovorite na sva pitanja i proverite koliko ste naučili!</p>
+                            
+                            <div class="bg-white p-6 rounded-lg shadow-md mb-8 text-left">
+                                <h4 class="text-xl font-bold text-slate-800 mb-4">Brzi podsetnik:</h4>
+                                <ul class="grid md:grid-cols-2 gap-3">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                        <span>CT je skraćenica za Computerized Tomography</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                        <span>Prvi CT izumeo je Godfrey Hounsfield 1971.</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                        <span>CT koristi X-zrake za dobijanje preseka tela</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check text-green-500 mt-1 mr-2"></i>
+                                        <span>Hounsfield jedinice mere gustinu tkiva</span>
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <button id="startQuiz" class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:from-blue-700 hover:to-cyan-700 transition shadow-lg">
+                                <i class="fas fa-play mr-2"></i> Započni kviz
+                            </button>
+                        </div>
+                        
+                        <div id="quizQuestions" class="hidden">
+                            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                                <div class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white p-6">
+                                    <div class="flex justify-between items-center">
+                                        <div>
+                                            <h3 class="text-xl font-bold">Pitanje <span id="currentQuestion">1</span>/10</h3>
+                                            <div class="flex items-center mt-2">
+                                                <i class="fas fa-trophy mr-2"></i>
+                                                <span>Rezultat: <span id="quizScore" class="font-bold">0</span>/10</span>
+                                            </div>
+                                        </div>
+                                        <div class="bg-white/20 backdrop-blur-sm px-4 py-2 rounded-lg">
+                                            <div class="progress-bar bg-white/30">
+                                                <div id="quizProgress" class="progress-fill bg-white" style="width: 10%"></div>
+                                            </div>
+                                            <p class="text-sm mt-1">Napredak: <span id="progressPercent">10%</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="p-8">
+                                    <h4 id="questionText" class="text-2xl font-bold text-slate-800 mb-8"></h4>
+                                    <div id="quizOptions" class="space-y-4 mb-8">
+                                        <!-- Options will be populated by JavaScript -->
+                                    </div>
+                                    
+                                    <div class="flex justify-between items-center pt-6 border-t border-slate-200">
+                                        <button id="prevQuestion" class="bg-slate-200 text-slate-800 px-6 py-3 rounded-lg font-bold hover:bg-slate-300 transition disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                                            <i class="fas fa-arrow-left mr-2"></i> Prethodno
+                                        </button>
+                                        <div id="answerFeedback" class="hidden px-4 py-2 rounded-lg font-bold"></div>
+                                        <button id="nextQuestion" class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-8 py-3 rounded-lg font-bold hover:from-blue-700 hover:to-cyan-700 transition">
+                                            Sledeće pitanje <i class="fas fa-arrow-right ml-2"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="quizResults" class="hidden">
+                            <div class="bg-gradient-to-br from-blue-50 to-purple-50 p-8 rounded-xl shadow-lg text-center">
+                                <div class="w-32 h-32 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                                    <i class="fas fa-medal text-white text-5xl"></i>
+                                </div>
+                                
+                                <h3 class="text-4xl font-bold text-slate-800 mb-2">Kviz završen!</h3>
+                                <p class="text-xl text-slate-700 mb-6">Vaš rezultat:</p>
+                                
+                                <div class="flex justify-center mb-8">
+                                    <div class="bg-white rounded-full w-48 h-48 flex items-center justify-center shadow-lg">
+                                        <div class="text-center">
+                                            <div id="finalScore" class="text-5xl font-bold text-blue-600 mb-2">0/10</div>
+                                            <div id="scorePercentage" class="text-xl text-slate-600">0%</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div id="resultMessage" class="text-xl font-medium text-slate-800 mb-8 p-4 bg-white rounded-lg shadow"></div>
+                                
+                                <div class="bg-white p-6 rounded-lg shadow-md mb-8 text-left">
+                                    <h4 class="text-xl font-bold text-slate-800 mb-4">Ključni zaključci:</h4>
+                                    <div id="keyTakeaways" class="text-slate-700"></div>
+                                </div>
+                                
+                                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                                    <button id="restartQuiz" class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white px-8 py-3 rounded-lg font-bold hover:from-blue-700 hover:to-cyan-700 transition shadow-lg">
+                                        <i class="fas fa-redo mr-2"></i> Ponovo pokreni kviz
+                                    </button>
+                                    <button id="reviewQuestions" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white px-8 py-3 rounded-lg font-bold hover:from-purple-700 hover:to-pink-700 transition shadow-lg">
+                                        <i class="fas fa-list-ol mr-2"></i> Pregledaj odgovore
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources Section -->
+        <section id="resursi" class="py-16 section-gradient">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12 fade-in">
+                    <h2 class="text-4xl font-bold text-slate-800 mb-4">Resursi i<span class="text-blue-600"> Reference</span></h2>
+                    <p class="text-xl text-slate-600 max-w-3xl mx-auto">Dodatni materijali za dalje istraživanje CT tehnologije</p>
+                </div>
+                
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <div class="fade-in">
+                        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-6">Preporučeni izvori</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <div class="bg-blue-100 p-3 rounded-lg mr-4">
+                                        <i class="fas fa-book text-blue-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-slate-800 mb-1">Wikipedia - CT skener</h4>
+                                        <p class="text-slate-700 mb-2">Detaljan pregled CT tehnologije na srpskom i engleskom jeziku</p>
+                                        <a href="https://sr.wikipedia.org/sr-ec/Компјутеризована_томографија" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium">Poseti stranicu →</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="bg-green-100 p-3 rounded-lg mr-4">
+                                        <i class="fas fa-stethoscope text-green-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-slate-800 mb-1">RadiologyInfo</h4>
+                                        <p class="text-slate-700 mb-2">Vodič za pacijente o CT pregledima na srpskom jeziku</p>
+                                        <a href="https://www.radiologyinfo.org/sr/info.cfm?pg=bodyct" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium">Poseti stranicu →</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="bg-purple-100 p-3 rounded-lg mr-4">
+                                        <i class="fas fa-university text-purple-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-slate-800 mb-1">How Radiology Works</h4>
+                                        <p class="text-slate-700 mb-2">Detaljna objašnjenja fizike iza radioloških modaliteta</p>
+                                        <a href="https://howradiologyworks.com/basic-computed-tomography/" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium">Poseti stranicu →</a>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-start">
+                                    <div class="bg-amber-100 p-3 rounded-lg mr-4">
+                                        <i class="fas fa-award text-amber-600"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-lg font-bold text-slate-800 mb-1">Nobel Prize - CT</h4>
+                                        <p class="text-slate-700 mb-2">Informacije o Nobelovoj nagradi za izum CT skenera</p>
+                                        <a href="https://www.nobelprize.org/prizes/medicine/1979/summary/" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium">Poseti stranicu →</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="fade-in">
+                        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+                            <h3 class="text-2xl font-bold text-slate-800 mb-6">O projektu</h3>
+                            <p class="text-slate-700 mb-6">Ovaj sajt je rezultat projekta iz fizike na temu CT skenera. Cilj nam je bio da na jasan i privlačan način predstavimo kompleksnu tehnologiju CT skenera, njenu fiziku, istoriju i medicinsku primenu.</p>
+                            
+                            <div class="bg-gradient-to-r from-blue-50 to-cyan-50 p-5 rounded-lg mb-6">
+                                <h4 class="font-bold text-slate-800 mb-3">Korišćene tehnologije:</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm">HTML5</span>
+                                    <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm">CSS3</span>
+                                    <span class="bg-yellow-500 text-white px-3 py-1 rounded-full text-sm">JavaScript</span>
+                                    <span class="bg-cyan-500 text-white px-3 py-1 rounded-full text-sm">Tailwind CSS</span>
+                                    <span class="bg-pink-500 text-white px-3 py-1 rounded-full text-sm">Animate.css</span>
+                                    <span class="bg-blue-400 text-white px-3 py-1 rounded-full text-sm">Font Awesome</span>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gradient-to-r from-purple-50 to-pink-50 p-5 rounded-lg">
+                                <h4 class="font-bold text-slate-800 mb-3">Timski rad:</h4>
+                                <p class="text-slate-700">Projekat je rezultat timskog rada učenika koji su podelili obaveze na istraživanje, pisanje teksta, dizajn i programiranje sajta. Kroz ovaj projektat, bolje smo razumeli kako različite naučne discipline (fizika, informatika, medicina) mogu da se kombinuju za rešavanje realnih problema.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Conclusion -->
+                <div class="fade-in mt-8">
+                    <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-8 rounded-xl shadow-lg">
+                        <h3 class="text-3xl font-bold mb-6">Zaključak</h3>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div>
+                                <p class="mb-4">CT skener predstavlja jedan od najznačajnijih medicinskih pronalazaka 20. veka. Kombinujući fiziku X-zraka, naprednu matematiku i računarsku tehnologiju, omogućio je revoluciju u medicinskoj dijagnostici.</p>
+                                <p>Od prvog kliničkog skenera 1971. godine do današnjih ultra-brzih, niskodoza sistema, CT tehnologija je kontinuirano evolirala, smanjujući vreme skeniranja, poboljšavajući kvalitet slike i smanjujući izloženost zračenju.</p>
+                            </div>
+                            <div>
+                                <p class="mb-4">Budućnost CT tehnologije obećava još veća poboljšanja kroz veštačku inteligenciju, foton-counting detektore i personalizovanu medicinu. CT će i dalje biti kamen temeljac moderne dijagnostičke radiologije.</p>
+                                <p>Kroz ovaj projektat, stekli smo uvid u kompleksnu tehnologiju koja stoji iza CT skenera i shvatili koliko je važno multidisciplinarno znanje za razumevanje savremenih medicinskih uređaja.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center">
+                            <i class="fas fa-brain text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">CT Explorer Projekat</h3>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center md:text-right">
+                    <p class="text-slate-400 mb-2">© 2025 Tim za projekat iz fizike</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling with active nav highlighting
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile menu if open
+                    document.getElementById('mobileMenu').classList.add('hidden');
+                    
+                    // Update active nav
+                    document.querySelectorAll('.nav-link').forEach(link => {
+                        link.classList.remove('active-nav');
+                    });
+                    this.classList.add('active-nav');
+                    
+                    // Scroll to target
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Update active nav on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const scrollPosition = window.scrollY + 100;
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active-nav');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active-nav');
+                }
+            });
+        });
+
+        // Scroll animation
+        const fadeElements = document.querySelectorAll('.fade-in');
+        
+        const fadeInOnScroll = () => {
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', fadeInOnScroll);
+        fadeInOnScroll(); // Initial check
+
+        // Quiz functionality
+        const quizData = [
+            {
+                question: "Ko je izumeo prvi komercijalni CT skener?",
+                options: [
+                    "Wilhelm Conrad Röntgen",
+                    "Godfrey Hounsfield",
+                    "Marie Curie",
+                    "Albert Einstein"
+                ],
+                correct: 1,
+                explanation: "Godfrey Hounsfield je izumeo prvi komercijalni CT skener 1971. godine u EMI Laboratories u Engleskoj. Za ovaj pronalazak dobio je Nobelovu nagradu za medicinu 1979. godine."
+            },
+            {
+                question: "Koji tip zračenja koriste CT skeneri?",
+                options: [
+                    "Radio talasi",
+                    "Ultraljubičasto zračenje",
+                    "X-zraci",
+                    "Gama zraci"
+                ],
+                correct: 2,
+                explanation: "CT skeneri koriste X-zrake, oblik elektromagnetnog zračenja visoke energije. X-zraci su otkriveni 1895. godine od strane Wilhelma Conrada Röntgena."
+            },
+            {
+                question: "Šta je osnovna jedinica merenja u CT snimcima?",
+                options: [
+                    "Decibeli (dB)",
+                    "Hounsfield jedinice (HU)",
+                    "Tesla (T)",
+                    "Pikseli (px)"
+                ],
+                correct: 1,
+                explanation: "Hounsfield jedinice (HU) mere gustinu tkiva u odnosu na vodu. Voda ima 0 HU, vazduh -1000 HU, masno tkivo oko -100 HU, a kost +1000 HU ili više."
+            },
+            {
+                question: "Koji matematički algoritam se tradicionalno koristi za rekonstrukciju CT slika?",
+                options: [
+                    "Furijeova transformacija",
+                    "Filterirana back-projekcija",
+                    "Laplasova transformacija",
+                    "Monte Karlo simulacija"
+                ],
+                correct: 1,
+                explanation: "Filterirana back-projekcija je tradicionalni algoritam za rekonstrukciju CT slika. Danas se sve više koriste iterativni algoritmi koji daju bolje rezultate sa manjom dozom zračenja."
+            },
+            {
+                question: "Koja je tipična efektivna doza zračenja za CT grudnog koša?",
+                options: [
+                    "0.1 mSv",
+                    "1 mSv",
+                    "7 mSv",
+                    "20 mSv"
+                ],
+                correct: 2,
+                explanation: "CT grudnog koša ima tipičnu efektivnu dozu od oko 7 mSv. Za poređenje, godišnja prirodna pozadinska radijacija je oko 2.4 mSv, a rendgen grudnog koša 0.1 mSv."
+            },
+            {
+                question: "Šta znači skračenica ALARA u kontekstu CT pregleda?",
+                options: [
+                    "As Long As Radiation Allows",
+                    "As Low As Reasonably Achievable",
+                    "Advanced Low-dose Adaptive Reconstruction Algorithm",
+                    "Automated Low-dose Angiography Resolution Adjustment"
+                ],
+                correct: 1,
+                explanation: "ALARA princip (As Low As Reasonably Achievable) znači da doza zračenja treba da bude što je moguće niža uz održavanje neophodnog dijagnostičkog kvaliteta."
+            },
+            {
+                question: "Koja od navedenih nije glavna komponenta CT skenera?",
+                options: [
+                    "X-zračna cev",
+                    "Gantry",
+                    "Magnetski kalem",
+                    "Detektori"
+                ],
+                correct: 2,
+                explanation: "Magnetski kalem je deo MRI (magnetne rezonance), ne CT skenera. Glavne komponente CT skenera su X-zračna cev, detektori, gantry (okvir koji rotira), sto za pacijenta i računarski sistem."
+            },
+            {
+                question: "Koja je glavna prednost spiralnog (helikalnog) CT-a u odnosu na konvencionalni?",
+                options: [
+                    "Ne koristi X-zrake",
+                    "Jeftiniji je",
+                    "Brže skeniranje i bolja 3D rekonstrukcija",
+                    "Bolja rezolucija za meka tkiva"
+                ],
+                correct: 2,
+                explanation: "Spiralni CT omogućava kontinuirano skeniranje dok se pacijent kreće kroz skener, što značajno smanjuje vreme skeniranja i omogućava bolju 3D rekonstrukciju."
+            },
+            {
+                question: "Koja godina se smatra godinom prvog kliničkog CT pregleda?",
+                options: [
+                    "1895",
+                    "1953",
+                    "1971",
+                    "1985"
+                ],
+                correct: 2,
+                explanation: "Prvi klinički CT pregled urađen je 1971. godine u Atkinson Morley Hospital u Londonu. Prvi skenirana glava pripadala je ženi koja je imala tumor na mozgu."
+            },
+            {
+                question: "Šta je glavna prednost dual-energy CT-a?",
+                options: [
+                    "Jeftiniji je od običnog CT-a",
+                    "Ne koristi ionizujuće zračenje",
+                    "Omogućava bolju karakterizaciju tkiva",
+                    "Skenira dva pacijenta istovremeno"
+                ],
+                correct: 2,
+                explanation: "Dual-energy CT koristi dve različite energije X-zraka, što omogućava bolju karakterizaciju tkiva, uklanjanje artefakata i smanjenje doze zračenja za određene preglede."
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+        let quizScore = 0;
+
+        const quizStart = document.getElementById('quizStart');
+        const quizQuestions = document.getElementById('quizQuestions');
+        const quizResults = document.getElementById('quizResults');
+        const startQuizBtn = document.getElementById('startQuiz');
+        const prevQuestionBtn = document.getElementById('prevQuestion');
+        const nextQuestionBtn = document.getElementById('nextQuestion');
+        const questionText = document.getElementById('questionText');
+        const quizOptions = document.getElementById('quizOptions');
+        const currentQuestionSpan = document.getElementById('currentQuestion');
+        const quizScoreSpan = document.getElementById('quizScore');
+        const quizProgress = document.getElementById('quizProgress');
+        const progressPercent = document.getElementById('progressPercent');
+        const answerFeedback = document.getElementById('answerFeedback');
+        const finalScore = document.getElementById('finalScore');
+        const scorePercentage = document.getElementById('scorePercentage');
+        const resultMessage = document.getElementById('resultMessage');
+        const keyTakeaways = document.getElementById('keyTakeaways');
+        const restartQuizBtn = document.getElementById('restartQuiz');
+        const reviewQuestionsBtn = document.getElementById('reviewQuestions');
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            quizScore = 0;
+            quizScoreSpan.textContent = '0';
+            
+            quizStart.classList.add('hidden');
+            quizQuestions.classList.remove('hidden');
+            quizResults.classList.add('hidden');
+            
+            loadQuestion(currentQuestionIndex);
+        }
+
+        function loadQuestion(index) {
+            const question = quizData[index];
+            questionText.textContent = question.question;
+            currentQuestionSpan.textContent = index + 1;
+            
+            // Update progress
+            const progress = ((index + 1) / quizData.length) * 100;
+            quizProgress.style.width = `${progress}%`;
+            progressPercent.textContent = `${Math.round(progress)}%`;
+            
+            // Update buttons
+            prevQuestionBtn.disabled = index === 0;
+            nextQuestionBtn.textContent = index === quizData.length - 1 ? 'Završi kviz' : 'Sledeće pitanje';
+            
+            // Hide feedback
+            answerFeedback.classList.add('hidden');
+            
+            // Load options
+            quizOptions.innerHTML = '';
+            question.options.forEach((option, i) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = `quiz-option bg-slate-50 border-2 border-slate-200 rounded-xl p-4 cursor-pointer ${userAnswers[index] === i ? 'border-blue-500 bg-blue-50' : ''}`;
+                optionDiv.innerHTML = `
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-lg border-2 ${userAnswers[index] === i ? 'border-blue-500 bg-blue-100' : 'border-slate-300 bg-white'} flex items-center justify-center mr-4 font-bold ${userAnswers[index] === i ? 'text-blue-700' : 'text-slate-700'}">
+                            ${String.fromCharCode(65 + i)}
+                        </div>
+                        <span class="text-lg">${option}</span>
+                    </div>
+                `;
+                
+                optionDiv.addEventListener('click', () => selectAnswer(i));
+                quizOptions.appendChild(optionDiv);
+            });
+            
+            // If answer was given, show correct/incorrect
+            if (userAnswers[index] !== null) {
+                const correctOption = quizOptions.children[question.correct];
+                const userOption = quizOptions.children[userAnswers[index]];
+                
+                if (userAnswers[index] === question.correct) {
+                    userOption.classList.add('quiz-correct');
+                    answerFeedback.textContent = 'Tačno! ' + question.explanation;
+                    answerFeedback.className = 'bg-green-100 text-green-800 px-4 py-2 rounded-lg font-bold';
+                    answerFeedback.classList.remove('hidden');
+                } else {
+                    userOption.classList.add('quiz-incorrect');
+                    correctOption.classList.add('quiz-correct');
+                    answerFeedback.textContent = 'Netačno. ' + question.explanation;
+                    answerFeedback.className = 'bg-red-100 text-red-800 px-4 py-2 rounded-lg font-bold';
+                    answerFeedback.classList.remove('hidden');
+                }
+            }
+        }
+
+        function selectAnswer(answerIndex) {
+            const previousAnswer = userAnswers[currentQuestionIndex];
+            userAnswers[currentQuestionIndex] = answerIndex;
+            
+            // If changing answer, update score
+            if (previousAnswer !== answerIndex) {
+                // Remove previous score if it was correct
+                if (previousAnswer !== null && previousAnswer === quizData[currentQuestionIndex].correct) {
+                    quizScore--;
+                }
+                
+                // Add new score if correct
+                if (answerIndex === quizData[currentQuestionIndex].correct) {
+                    quizScore++;
+                }
+                
+                quizScoreSpan.textContent = quizScore;
+            }
+            
+            loadQuestion(currentQuestionIndex);
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                loadQuestion(currentQuestionIndex);
+            } else {
+                showResults();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion(currentQuestionIndex);
+            }
+        }
+
+        function showResults() {
+            quizQuestions.classList.add('hidden');
+            quizResults.classList.remove('hidden');
+            
+            finalScore.textContent = `${quizScore}/${quizData.length}`;
+            const percentage = Math.round((quizScore / quizData.length) * 100);
+            scorePercentage.textContent = `${percentage}%`;
+            
+            // Set result message based on score
+            let message = '';
+            let takeaways = '';
+            
+            if (percentage <= 30) {
+                message = 'Možda treba da ponovite gradivo o CT skenerima. Pogledajte resurse na sajtu za više informacija.';
+                takeaways = 'CT skener koristi X-zrake za dobijanje preseka tela. Prvi komercijalni CT izumeo je Godfrey Hounsfield 1971. godine. Hounsfield jedinice mere gustinu tkiva u odnosu na vodu.';
+            } else if (percentage <= 60) {
+                message = 'Dobar rezultat! Imate solidno znanje o CT skenerima.';
+                takeaways = 'CT je skraćenica za Computerized Tomography. Spiralni CT omogućava brže skeniranje i bolju 3D rekonstrukciju. ALARA princip znači da doza zračenja treba da bude što je moguće niža uz održavanje dijagnostičkog kvaliteta.';
+            } else if (percentage <= 90) {
+                message = 'Odličan rezultat! Veoma dobro razumete princip rada CT skenera.';
+                takeaways = 'CT koristi filteriranu back-projekciju za rekonstrukciju slike. Dual-energy CT omogućava bolju karakterizaciju tkiva. CT grudnog koša ima tipičnu dozu od 7 mSv, što je ekvivalent 3 godine prirodne pozadinske radijacije.';
+            } else {
+                message = 'Savršeno! Vi ste ekspert za CT skenere!';
+                takeaways = 'Godfrey Hounsfield i Allan Cormack dobili su Nobelovu nagradu 1979. za izum CT-a. Foton-counting CT je najnovija tehnologija koja omogućava bolju rezoluciju i manju dozu zračenja. Veštačka inteligencija revolucionizuje CT rekonstrukciju i analizu.';
+            }
+            
+            resultMessage.textContent = message;
+            keyTakeaways.textContent = takeaways;
+        }
+
+        function restartQuiz() {
+            quizResults.classList.add('hidden');
+            quizStart.classList.remove('hidden');
+        }
+
+        function reviewQuestions() {
+            currentQuestionIndex = 0;
+            quizResults.classList.add('hidden');
+            quizQuestions.classList.remove('hidden');
+            loadQuestion(currentQuestionIndex);
+        }
+
+        // Event listeners for quiz
+        startQuizBtn.addEventListener('click', startQuiz);
+        nextQuestionBtn.addEventListener('click', nextQuestion);
+        prevQuestionBtn.addEventListener('click', prevQuestion);
+        restartQuizBtn.addEventListener('click', restartQuiz);
+        reviewQuestionsBtn.addEventListener('click', reviewQuestions);
+
+        // Initialize fade-in animations
+        setTimeout(() => {
+            document.querySelectorAll('.fade-in').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        }, 100);
+    </script>
+</body>
+</html>
